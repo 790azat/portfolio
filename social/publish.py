@@ -269,7 +269,11 @@ def main():
     tg_paused = bool(sched.get('telegram_paused'))
     if tg_paused:
         print('Telegram: публикация в канал на паузе (telegram_paused в schedule.yaml)')
+    cap = sched.get('max_per_run')  # Azat 2026-12-17: посты Instagram по одному за запуск
+    ig_done = 0
     for p in sched.get('posts') or []:
+        if cap and ig_done >= cap:
+            print(f'Лимит {cap} публикаций Instagram за запуск: остальное в следующий раз'); break
         pid = p['id']
         at = p['at'] if isinstance(p['at'], datetime.datetime) else datetime.datetime.strptime(str(p['at'])[:16], '%Y-%m-%d %H:%M')
         at = at.replace(tzinfo=tz)
@@ -319,6 +323,8 @@ def main():
                 rec[target] = mid; rec[f'{target}_at'] = now.strftime('%Y-%m-%d %H:%M')
                 rec.pop(f'{target}_error', None)
                 print(f'ОПУБЛИКОВАНО {pid} → {target}: {mid}')
+                if target == 'instagram':
+                    ig_done += 1
             except MetaError as e:
                 failed = True
                 rec[f'{target}_tries'] = rec.get(f'{target}_tries', 0) + 1
