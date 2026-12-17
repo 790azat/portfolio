@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check: проверить токен; dry-run: показать, что уйдёт; publish: опубликовать; profile: оформить страницу Facebook; delete: удалить посты из social/delete.yaml; links: ссылки на опубликованные посты; tg-setup: подключить Telegram-бота к сайту; inbox: список переписок в Direct"
+        description: "check: проверить токен; dry-run: показать, что уйдёт; publish: опубликовать; profile: оформить страницу Facebook; delete: удалить посты из social/delete.yaml; links: ссылки на опубликованные посты; tg-setup: подключить Telegram-бота к сайту; inbox: список переписок в Direct; ig-backup: копия всех постов Instagram; ig-wipe: удалить ВСЕ посты Instagram (с копией)"
         type: choice
-        options: [check, dry-run, publish, profile, delete, links, tg-setup, inbox]
+        options: [check, dry-run, publish, profile, delete, links, tg-setup, inbox, ig-backup, ig-wipe]
         default: check
 
 concurrency: publish
@@ -48,8 +48,17 @@ jobs:
             tg-setup) python social/tg_setup.py ;;
             delete) python social/delete.py ;;
             inbox) python social/ig_inbox.py ;;
+            ig-backup) python social/ig_all.py backup ;;
+            ig-wipe) python social/ig_all.py wipe ;;
             *) python social/publish.py ;;
           esac
+      - name: Копия постов Instagram
+        if: always() && hashFiles('ig-backup/spisok.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ig-backup
+          path: ig-backup/
+          retention-days: 90
       - name: Записать, что опубликовано
         if: always()
         run: |
