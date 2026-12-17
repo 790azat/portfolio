@@ -72,7 +72,7 @@ def wipe(ig):
         except publish.MetaError as e:
             failed += 1
             print(f"::error::{m['id']}: {e}")
-            if 'code 4/' in str(e) or 'limit' in str(e).lower():
+            if 'code 4/' in str(e) or 'code 9/' in str(e) or 'limit' in str(e).lower():
                 print('Лимит Instagram: остановка, остальное удалить позже'); break
         time.sleep(20)
     publish.LOG.write_text(json.dumps(log, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
