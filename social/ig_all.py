@@ -57,9 +57,14 @@ def backup(ig):
     return items
 
 
+KEEP = ('lenta-2026-12/',)  # новая лента (Azat 2026-12-17): её посты wipe не трогает
+
+
 def wipe(ig):
-    items = backup(ig)
     log = json.loads(publish.LOG.read_text(encoding='utf-8'))
+    keep = {rec.get('instagram') for k, rec in log.items() if k.startswith(KEEP)}
+    items = [m for m in backup(ig) if m['id'] not in keep]
+    print(f'К удалению: {len(items)} (новая лента не трогается: {len(keep - {None})})')
     by_id = {rec.get('instagram'): rec for rec in log.values() if rec.get('instagram')}
     failed = 0
     for m in items:
@@ -72,7 +77,7 @@ def wipe(ig):
         except publish.MetaError as e:
             failed += 1
             print(f"::error::{m['id']}: {e}")
-            if 'code 4/' in str(e) or 'limit' in str(e).lower():
+            if 'code 4/' in str(e) or 'code 9/' in str(e) or 'limit' in str(e).lower():
                 print('Лимит Instagram: остановка, остальное удалить позже'); break
         time.sleep(20)
     publish.LOG.write_text(json.dumps(log, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
