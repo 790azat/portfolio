@@ -57,9 +57,14 @@ def backup(ig):
     return items
 
 
+KEEP = ('lenta-2026-12/',)  # новая лента (Azat 2026-12-17): её посты wipe не трогает
+
+
 def wipe(ig):
-    items = backup(ig)
     log = json.loads(publish.LOG.read_text(encoding='utf-8'))
+    keep = {rec.get('instagram') for k, rec in log.items() if k.startswith(KEEP)}
+    items = [m for m in backup(ig) if m['id'] not in keep]
+    print(f'К удалению: {len(items)} (новая лента не трогается: {len(keep - {None})})')
     by_id = {rec.get('instagram'): rec for rec in log.values() if rec.get('instagram')}
     failed = 0
     for m in items:
