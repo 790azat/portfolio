@@ -38,10 +38,9 @@ PRELOAD = {
     "en": ["Manrope-var-latin"],
 }
 
-# Цены для разметки schema.org: ключ заголовка услуги в strings.json и цена «от» в драмах
-OFFERS = [("p1_h", 150000), ("p2_h", 280000), ("p3_h", 450000), ("p4_h", 400000), ("p5_h", 650000), ("p6_h", 25000),
-          ("sys1_h", 200000), ("sys2_h", 650000), ("sys3_h", 350000), ("sys4_h", 900000), ("sys5_h", 100000),
-          ("sys6_h", 400000), ("sys7_h", 450000), ("sys8_h", 400000), ("sys9_h", 600000)]
+# Услуги для разметки schema.org (без цен: Азат 2026-12-17 попросил нигде не указывать цены)
+OFFERS = ["p1_h", "p2_h", "p3_h", "p4_h", "p5_h", "p6_h", "sys1_h", "sys2_h", "sys3_h", "sys4_h", "sys5_h",
+          "sys6_h", "sys7_h", "sys8_h", "sys9_h"]
 
 # Сколько вопросов в блоке #faq (ключи faq1_q/faq1_a … в strings.json)
 FAQ_COUNT = 7
@@ -92,8 +91,6 @@ def jsonld(lang, strings, url):
                 "geo": {"@type": "GeoCoordinates", "latitude": 40.1792, "longitude": 44.4991},
                 "areaServed": [{"@type": "City", "name": "Yerevan"}, {"@type": "Country", "name": "Armenia"}],
                 "availableLanguage": ["hy", "ru", "en"],
-                "priceRange": "100000–1500000 AMD",
-                "currenciesAccepted": "AMD",
                 "sameAs": ["https://t.me/+37493401179", "https://www.instagram.com/evnweb/",
                            "https://www.facebook.com/1347280171803827"],
                 "contactPoint": {"@type": "ContactPoint", "telephone": "+37493401179", "contactType": "customer service",
@@ -102,9 +99,8 @@ def jsonld(lang, strings, url):
                     "@type": "OfferCatalog",
                     "name": t("ld_catalog"),
                     "itemListElement": [
-                        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": t(key)},
-                         "priceSpecification": {"@type": "PriceSpecification", "minPrice": price, "priceCurrency": "AMD"}}
-                        for key, price in OFFERS
+                        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": t(key)}}
+                        for key in OFFERS
                     ],
                 },
             },
