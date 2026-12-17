@@ -12,8 +12,8 @@
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{og_description}}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://evnweb.am/assets/img/og-{{lang}}.png">
-<meta property="og:image:secure_url" content="https://evnweb.am/assets/img/og-{{lang}}.png">
+<meta property="og:image" content="https://evnweb.am/assets/img/og-{{lang}}.png?v=2">
+<meta property="og:image:secure_url" content="https://evnweb.am/assets/img/og-{{lang}}.png?v=2">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{title}}">
 <meta name="twitter:description" content="{{og_description}}">
-<meta name="twitter:image" content="https://evnweb.am/assets/img/og-{{lang}}.png">
+<meta name="twitter:image" content="https://evnweb.am/assets/img/og-{{lang}}.png?v=2">
 <link rel="icon" href="{{root}}assets/img/logo.svg" type="image/svg+xml">
 <link rel="icon" href="{{root}}assets/img/logo-180.png" type="image/png" sizes="180x180">
 <link rel="apple-touch-icon" href="{{root}}assets/img/logo-180.png">
@@ -55,7 +55,6 @@
   <nav class="nav">
     <a href="#services">{{nav_services}}</a>
     <a href="#projects">{{nav_works}}</a>
-    <a href="#prices">{{nav_prices}}</a>
     <a href="#docs">{{nav_docs}}</a>
     <a href="#contacts">{{nav_contacts}}</a>
   </nav>
@@ -134,7 +133,7 @@
     <h2>{{app_title}}</h2>
     <p class="apps__lead">{{app_lead}}</p>
     <div class="apps__buy">
-      <div class="apps__price"><b>{{sys9_b}}</b><small>{{app_price_s}}</small></div>
+      <div class="apps__price"><small>{{app_price_s}}</small></div>
       <a class="btn" href="https://t.me/+37493401179" target="_blank" rel="noopener">{{tg_icon}}{{app_cta}}</a>
     </div>
     <div class="stores"><span><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.9-.8-3.1-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.4-1-2.4-3.6ZM14.1 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3Z" fill="currentColor"/></svg>App Store</span><span><svg viewBox="0 0 24 24"><path d="M4 2.8v18.4c0 .4.4.6.7.4L15 12 4.7 2.4c-.3-.2-.7 0-.7.4ZM16.4 13.3l-2.3-1.3-8.6 8.4 10.9-7.1ZM16.4 10.7 5.5 3.6l8.6 8.4 2.3-1.3ZM20.4 11.2l-2.8-1.6-2.5 2.4 2.5 2.4 2.8-1.6c.6-.4.6-1.2 0-1.6Z" fill="currentColor"/></svg>Google Play</span></div>
@@ -181,15 +180,15 @@
 <section class="section section--tight" id="systems"><div class="wrap">
   <div class="section__head"><div><div class="eyebrow">{{sys_eyebrow}}</div><h2>{{sys_title}}</h2></div><p>{{sys_lead}}</p></div>
   <div class="systems">
-    <div class="sys"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg></div><h3>{{sys1_h}}</h3><p>{{sys1_p}}</p><div class="sys__price"><b>{{sys1_b}}</b><small>{{sys1_s}}</small></div></div>
-    <div class="sys"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M21 5v14"/></svg></div><h3>{{sys2_h}}</h3><p>{{sys2_p}}</p><div class="sys__price"><b>{{sys2_b}}</b></div></div>
-    <div class="sys"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17 21h4v-4"/></svg></div><h3>{{sys3_h}}</h3><p>{{sys3_p}}</p><div class="sys__price"><b>{{sys3_b}}</b></div></div>
-    <div class="sys"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 19V5M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-8v5"/><circle cx="6.5" cy="10.5" r="1.5"/></svg></div><h3>{{sys4_h}}</h3><p>{{sys4_p}}</p><div class="sys__price"><b>{{sys4_b}}</b></div></div>
-    <div class="sys"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></div><h3>{{sys5_h}}</h3><p>{{sys5_p}}</p><div class="sys__price"><b>{{sys5_b}}</b></div></div>
-    <div class="sys"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 3.5 5.5"/></svg></div><h3>{{sys6_h}}</h3><p>{{sys6_p}}</p><div class="sys__price"><b>{{sys6_b}}</b></div></div>
-    <div class="sys"><div class="ic"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg></div><h3>{{sys7_h}}</h3><p>{{sys7_p}}</p><div class="sys__price"><b>{{sys7_b}}</b></div></div>
-    <div class="sys"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></div><h3>{{sys8_h}}</h3><p>{{sys8_p}}</p><div class="sys__price"><b>{{sys8_b}}</b></div></div>
-    <div class="sys"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>{{sys9_h}}</h3><p>{{sys9_p}}</p><div class="sys__price"><b>{{sys9_b}}</b><a class="link" href="#apps">{{app_more}} ↑</a></div></div>
+    <div class="sys"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg></div><h3>{{sys1_h}}</h3><p>{{sys1_p}}</p></div>
+    <div class="sys"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M21 5v14"/></svg></div><h3>{{sys2_h}}</h3><p>{{sys2_p}}</p></div>
+    <div class="sys"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17 21h4v-4"/></svg></div><h3>{{sys3_h}}</h3><p>{{sys3_p}}</p></div>
+    <div class="sys"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 19V5M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-8v5"/><circle cx="6.5" cy="10.5" r="1.5"/></svg></div><h3>{{sys4_h}}</h3><p>{{sys4_p}}</p></div>
+    <div class="sys"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></div><h3>{{sys5_h}}</h3><p>{{sys5_p}}</p></div>
+    <div class="sys"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 3.5 5.5"/></svg></div><h3>{{sys6_h}}</h3><p>{{sys6_p}}</p></div>
+    <div class="sys"><div class="ic"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg></div><h3>{{sys7_h}}</h3><p>{{sys7_p}}</p></div>
+    <div class="sys"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></div><h3>{{sys8_h}}</h3><p>{{sys8_p}}</p></div>
+    <div class="sys"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>{{sys9_h}}</h3><p>{{sys9_p}}</p><div class="sys__price"><a class="link" href="#apps">{{app_more}} ↑</a></div></div>
   </div>
   <div class="systems__cta"><a class="btn" href="https://t.me/+37493401179" target="_blank" rel="noopener">{{discuss}}</a></div>
 </div></section>
@@ -311,19 +310,6 @@
       <div class="shots__row"><button data-full="{{root}}assets/img/market-2.webp" data-cap="{{market_c2}}" aria-label="{{market_c2}}"><img src="{{root}}assets/img/market-2-t.webp" alt="{{market_c2}}" loading="lazy"></button><button data-full="{{root}}assets/img/market-3.webp" data-cap="{{market_c3}}" aria-label="{{market_c3}}"><img src="{{root}}assets/img/market-3-t.webp" alt="{{market_c3}}" loading="lazy"></button></div>
     </div>
   </article>
-</div></section>
-
-<section class="section section--tight" id="prices"><div class="wrap">
-  <div class="section__head"><div><div class="eyebrow">{{nav_prices}}</div><h2>{{prices_title}}</h2></div><p>{{prices_lead}}</p></div>
-  <div class="prices">
-    <div class="price"><h3>{{p1_h}}</h3><b>{{p1_b}}</b><ul><li>{{p1_1}}</li><li>{{p1_2}}</li><li>{{p1_3}}</li></ul><a class="btn btn--soft" href="https://t.me/+37493401179" target="_blank" rel="noopener">{{discuss}}</a></div>
-    <div class="price hl"><span class="price__badge">{{price_badge}}</span><h3>{{p2_h}}</h3><b>{{p2_b}}</b><ul><li>{{p2_1}}</li><li>{{p2_2}}</li><li>{{p2_3}}</li></ul><a class="btn" href="https://t.me/+37493401179" target="_blank" rel="noopener">{{discuss}}</a></div>
-    <div class="price"><h3>{{p3_h}}</h3><b>{{p3_b}}</b><ul><li>{{p3_1}}</li><li>{{p3_2}}</li><li>{{p3_3}}</li></ul><a class="btn btn--soft" href="https://t.me/+37493401179" target="_blank" rel="noopener">{{discuss}}</a></div>
-    <div class="price"><h3>{{p4_h}}</h3><b>{{p4_b}}</b><ul><li>{{p4_1}}</li><li>{{p4_2}}</li><li>{{p4_3}}</li></ul><a class="btn btn--soft" href="https://t.me/+37493401179" target="_blank" rel="noopener">{{discuss}}</a></div>
-    <div class="price"><h3>{{p5_h}}</h3><b>{{p5_b}}</b><ul><li>{{p5_1}}</li><li>{{p5_2}}</li><li>{{p5_3}}</li></ul><a class="btn btn--soft" href="https://t.me/+37493401179" target="_blank" rel="noopener">{{discuss}}</a></div>
-    <div class="price"><h3>{{p6_h}}</h3><b>{{p6_b}}</b><ul><li>{{p6_1}}</li><li>{{p6_2}}</li><li>{{p6_3}}</li></ul><a class="btn btn--soft" href="https://t.me/+37493401179" target="_blank" rel="noopener">{{discuss}}</a></div>
-  </div>
-  <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>{{prices_note}}</p>
 </div></section>
 
 <section class="section section--tight"><div class="wrap">
