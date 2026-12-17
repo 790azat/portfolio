@@ -65,7 +65,7 @@ jobs:
           git config user.name "evnweb-bot"
           git config user.email "evnweb-bot@users.noreply.github.com"
           D=$(mktemp -d); cp -r ig-backup/. "$D"/
-          cd "$D" && git init -q -b ig-backup && git add -A && git commit -qm "Копия Instagram $(date -u +%F)"
+          cd "$D" && git init -q -b ig-backup && git add -A && git -c user.name=evnweb-bot -c user.email=evnweb-bot@users.noreply.github.com commit -qm "Копия Instagram $(date -u +%F)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ig-backup:ig-backup
       - name: Записать, что опубликовано
         if: always()
