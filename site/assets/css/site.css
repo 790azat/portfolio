@@ -285,3 +285,4 @@ a, button, summary, input, select { touch-action: manipulation; }
   @keyframes note { from { opacity: 0; transform: translateY(18px) scale(.96); } }
 }
 @media (max-width: 700px) { .lang a { min-width: 40px; } .note--1 { bottom: 20%; } .note--2 { left: 3%; bottom: 1%; } .art--three .note--1 { bottom: 2%; } }
+@media (max-width: 700px) { .hero__in { padding-top: 32px; } }
