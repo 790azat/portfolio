@@ -38,7 +38,7 @@
 <link rel="preload" href="../../assets/fonts/montserrat-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/Manrope-var-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/fonts/fonts.css?v=4">
-<link rel="stylesheet" href="../../assets/css/site.css?v=19">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://evnweb.am/ru/"},{"@type":"ListItem","position":2,"name":"Рестораны и кафе","item":"https://evnweb.am/ru/restaurant-website/"}]},{"@type":"Service","name":"Рестораны и кафе","description":"Сайт для ресторана или кафе в Ереване: меню с фото на трёх языках, онлайн-бронь столов, QR-меню и удобная админка.","url":"https://evnweb.am/ru/restaurant-website/","areaServed":{"@type":"Country","name":"Armenia"},"provider":{"@type":"ProfessionalService","@id":"https://evnweb.am/#business","name":"EVNWEB","telephone":"+37493401179","url":"https://evnweb.am/"}},{"@type":"FAQPage","inLanguage":"ru","mainEntity":[{"@type":"Question","name":"Сколько времени нужно?","acceptedAnswer":{"@type":"Answer","text":"Обычно 2–3 недели. Если меню и фото готовы, получается быстрее."}},{"@type":"Question","name":"У нас есть Instagram, зачем сайт?","acceptedAnswer":{"@type":"Answer","text":"В Instagram трудно найти меню и забронировать стол. Сайт видно в Google, а бронь он принимает и ночью."}},{"@type":"Question","name":"Поможете перевести меню?","acceptedAnswer":{"@type":"Answer","text":"В админке у каждого блюда есть поля на трёх языках. Перевод обсуждаем в начале проекта."}}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -55,6 +55,7 @@
 </head>
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/113109354" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<a class="skip" href="#main">Перейти к содержанию</a>
 <header class="top"><div class="wrap top__in">
   <a href="../../ru/" class="logo" aria-label="EvnWeb"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="evs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs><path d="M14.9 12.6 13.9 4.4l3.7 3.3L20 3l2.4 4.7 3.7-3.3-1 8.2Z" fill="#8f2a2e"/><circle cx="20" cy="23.6" r="13.6" fill="#d13d43"/><circle cx="20" cy="23.6" r="13.6" fill="url(#evs)"/><path d="M14.8 18.8 10.4 23.6l4.4 4.8M25.2 18.8l4.4 4.8-4.4 4.8M22 17.6l-4 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.8 18.4A10.8 10.8 0 0 1 16 13.4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/></svg><span>Evn<b>Web</b></span></a>
   <nav class="nav" aria-label="Меню"><a href="../../ru/#services">Услуги</a><a href="../../ru/works/">Работы</a><a href="../../ru/#systems">Программы</a><a href="#faq">Вопросы</a></nav>
@@ -63,7 +64,7 @@
   <a class="btn btn--sm top__cta" href="#lead">Оставить заявку</a>
   <details class="menu"><summary aria-label="Меню"><i></i><i></i></summary><nav><a href="../../ru/#services">Услуги</a><a href="../../ru/works/">Работы</a><a href="../../ru/#systems">Программы</a><a href="#faq">Вопросы</a><a href="tel:+37493401179">+374 93 40-11-79</a></nav></details>
 </div></header>
-<main>
+<main id="main" tabindex="-1">
 <section class="hero hero--sub"><div class="wrap hero__in"><div class="hero__text">
 <nav class="crumbs"><a href="../../ru/">Главная</a><span aria-hidden="true">/</span><span>Рестораны и кафе</span></nav>
 <h1>Сайт ресторана, где <em>бронируют стол</em></h1><p class="hero__lead">Гость смотрит меню на своём языке, выбирает время и бронирует без звонка. Вы сразу видите заявку.</p>
@@ -98,12 +99,12 @@
     <a href="mailto:vip.azatazat@gmail.com"><span class="ic" style="background:#140f10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span>Email<small>vip.azatazat@gmail.com</small></span></a>
   </div>
     </div>
-  <form class="req" id="lead" novalidate data-bad="Проверьте имя и номер телефона" data-err="Не удалось отправить. Позвоните или напишите: +374 93 40-11-79">
+  <form class="req" id="lead" novalidate data-err="Не удалось отправить. Позвоните или напишите: +374 93 40-11-79">
     <div class="req__in">
       <h2 class="h3">Оставьте заявку, я перезвоню</h2>
       <p>Три поля, полминуты. Консультация бесплатно.</p>
-      <label><span>Ваше имя</span><input name="name" autocomplete="name" maxlength="80" required></label>
-      <label><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+374" maxlength="30" required></label>
+      <label><span>Ваше имя</span><input name="name" autocomplete="name" maxlength="80" required aria-describedby="err-name" data-bad="Напишите, как к вам обращаться"><em class="req__err" id="err-name" aria-live="polite"></em></label>
+      <label><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+374" maxlength="30" required aria-describedby="err-phone" data-bad="Проверьте номер, например +374 93 123456"><em class="req__err" id="err-phone" aria-live="polite"></em></label>
       <label><span>Тип бизнеса</span><select name="type"><option value="">Выберите</option><option value="restoran" selected>Ресторан или кафе</option><option value="otel">Отель или гостевой дом</option><option value="magazin">Магазин</option><option value="salon">Салон или клиника</option><option value="app">Мобильное приложение</option><option value="drugoe">Другое</option></select></label>
       <input class="req__hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit">Отправить заявку</button>
@@ -124,7 +125,7 @@
   <button class="x" aria-label="Закрыть">×</button><button class="pv" aria-label="Назад">‹</button><button class="nx" aria-label="Дальше">›</button>
   <figure><img alt=""><figcaption></figcaption></figure>
 </div>
-<script src="../../assets/js/site.js?v=9"></script>
+<script src="../../assets/js/site.js?v=10"></script>
 <script src="../../assets/js/chat.js?v=6" defer></script>
 </body>
 </html>

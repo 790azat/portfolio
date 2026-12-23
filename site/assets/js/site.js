@@ -1,6 +1,6 @@
 (function () {
   var lb = document.getElementById('lb'), img = lb.querySelector('img'), cap = lb.querySelector('figcaption');
-  var list = [], idx = 0;
+  var list = [], idx = 0, opener = null;
   function show(i) {
     idx = (i + list.length) % list.length;
     img.src = list[idx].dataset.full; img.alt = list[idx].dataset.cap; cap.textContent = list[idx].dataset.cap;
@@ -8,10 +8,10 @@
   document.querySelectorAll('[data-g]').forEach(function (g) {
     var btns = Array.prototype.slice.call(g.querySelectorAll('button'));
     btns.forEach(function (b, i) {
-      b.addEventListener('click', function () { list = btns; show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; });
+      b.addEventListener('click', function () { list = btns; show(i); opener = b; lb.classList.add('open'); document.body.style.overflow = 'hidden'; lb.querySelector('.x').focus(); });
     });
   });
-  function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+  function close() { lb.classList.remove('open'); document.body.style.overflow = ''; if (opener) opener.focus(); }
   lb.querySelector('.x').onclick = close;
   lb.querySelector('.pv').onclick = function (e) { e.stopPropagation(); show(idx - 1); };
   lb.querySelector('.nx').onclick = function (e) { e.stopPropagation(); show(idx + 1); };
@@ -21,6 +21,11 @@
     if (e.key === 'Escape') close();
     if (e.key === 'ArrowLeft') show(idx - 1);
     if (e.key === 'ArrowRight') show(idx + 1);
+    // Tab ходит только по кнопкам просмотра
+    if (e.key === 'Tab') {
+      var bs = Array.prototype.slice.call(lb.querySelectorAll('button')), at = bs.indexOf(document.activeElement);
+      e.preventDefault(); bs[(at + (e.shiftKey ? -1 : 1) + bs.length) % bs.length].focus();
+    }
   });
   // Цели Метрики: клик по способу связи (telegram, whatsapp, viber, phone, email)
   const goals = [['t.me/', 'telegram'], ['wa.me/', 'whatsapp'], ['viber:', 'viber'], ['tel:', 'phone'], ['mailto:', 'email']];
@@ -58,12 +63,22 @@
   var form = document.getElementById('lead');
   if (!form) return;
   var msg = form.querySelector('.req__msg'), btn = form.querySelector('button'), e = form.elements;
-  function bad(el, on) { if (on) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); return on; }
+  // ошибка стоит под своим полем и пропадает, как только поле исправлено
+  function bad(el, on) {
+    if (on) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    document.getElementById(el.getAttribute('aria-describedby')).textContent = on ? el.dataset.bad : '';
+    return on;
+  }
+  function noName() { return !e.name.value.trim(); }
+  function noPhone() { var d = e.phone.value.replace(/\D/g, '').length; return d < 8 || d > 15; }
+  [[e.name, noName], [e.phone, noPhone]].forEach(function (f) {
+    f[0].addEventListener('input', function () { if (f[0].hasAttribute('aria-invalid')) bad(f[0], f[1]()); });
+    f[0].addEventListener('blur', function () { if (f[0].value.trim()) bad(f[0], f[1]()); });
+  });
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var digits = e.phone.value.replace(/\D/g, '').length;
-    var n = bad(e.name, !e.name.value.trim()), p = bad(e.phone, digits < 8 || digits > 15);
-    if (n || p) { msg.textContent = form.dataset.bad; (n ? e.name : e.phone).focus(); return; }
+    var n = bad(e.name, noName()), p = bad(e.phone, noPhone());
+    if (n || p) { msg.textContent = ''; (n ? e.name : e.phone).focus(); return; }
     msg.textContent = ''; btn.disabled = true;
     var stop = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (stop) stop.abort(); }, 15000);
@@ -76,5 +91,18 @@
       var ok = form.querySelector('.req__ok'); ok.hidden = false; ok.focus();
       if (window.ym) window.ym(113109354, 'reachGoal', 'lead', { type: e.type.value || 'none', page: location.pathname });
     }).catch(function () { msg.textContent = form.dataset.err; }).then(function () { clearTimeout(timer); btn.disabled = false; });
+  });
+})();
+// Блоки ниже первого экрана мягко появляются при прокрутке
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.section .head, .tile, .work, .feats > *, .steps > *, .shots figure, .case, .req').forEach(function (el) {
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    el.style.setProperty('--d', Math.min(Array.prototype.indexOf.call(el.parentNode.children, el), 3) * 50 + 'ms');
+    el.classList.add('rise'); io.observe(el);
+    el.addEventListener('transitionend', function done(ev) { if (ev.target === el) { el.classList.remove('rise', 'in'); el.removeEventListener('transitionend', done); } });
   });
 })();
