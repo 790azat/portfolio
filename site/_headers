@@ -1,0 +1,12 @@
+https://evnweb-site.vip-azatazat.workers.dev/*
+  X-Robots-Tag: noindex
+/assets/fonts/*.woff2
+  Cache-Control: public, max-age=31536000
+/assets/css/*
+  Cache-Control: public, max-age=2592000
+/assets/js/*
+  Cache-Control: public, max-age=2592000
+/assets/img/*
+  Cache-Control: public, max-age=2592000
+/assets/video/*
+  Cache-Control: public, max-age=2592000

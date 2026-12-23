@@ -28,7 +28,7 @@ const NICHES = {
 
 // Live chat на сайте: окно chat.js пишет сюда, сообщение уходит Азату в Telegram,
 // его reply кладётся в историю разговора, окно забирает её опросом.
-const ORIGINS = ['https://evnweb.am', 'https://www.evnweb.am', 'https://s18113211.smrtp.ru'];
+const ORIGINS = ['https://evnweb.am', 'https://www.evnweb.am', 'https://s18113211.smrtp.ru', 'https://evnweb-site.vip-azatazat.workers.dev'];
 const CHAT_TTL = 60 * 60 * 24 * 30;
 
 function tg(env) {
@@ -129,6 +129,36 @@ export class ChatRoom {
   async alarm() { await this.ctx.storage.deleteAll(); }   // разговор без сообщений 30 дней удаляется
 }
 
+// Форма заявки на сайте (site.js): имя, телефон, тип бизнеса. Сначала сохраняем в KV, потом шлём Азату.
+const LEAD_TYPES = { restoran: 'ресторан / кафе', otel: 'отель / гостевой дом', magazin: 'магазин', salon: 'салон / клиника', app: 'мобильное приложение', drugoe: 'другое' };
+async function lead(req, env) {
+  const origin = req.headers.get('Origin') || '';
+  const allowed = ORIGINS.includes(origin);
+  const headers = {
+    'Access-Control-Allow-Origin': allowed ? origin : ORIGINS[0], 'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type', 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', Vary: 'Origin',
+  };
+  const res = (v, status = 200) => new Response(JSON.stringify(v), { status, headers });
+  if (req.method === 'OPTIONS') return new Response(null, { headers });
+  if (req.method !== 'POST') return res({ error: 'method' }, 405);
+  if (!allowed) return res({ error: 'origin' }, 403);
+  const q = (await req.json().catch(() => null)) || {};
+  const line = (v, n) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
+  if (q.website) return res({ ok: true });   // скрытое поле заполняют только спам-роботы
+  const name = line(q.name, 80), phone = line(q.phone, 30), digits = phone.replace(/\D/g, '');
+  if (!name || digits.length < 8 || digits.length > 15) return res({ error: 'fields' }, 400);
+  const limitKey = `leadip:${req.headers.get('CF-Connecting-IP') || 'x'}`;
+  const count = Number(await env.BOT.get(limitKey)) || 0;
+  if (count >= 5) return res({ error: 'slow' }, 429);
+  await env.BOT.put(limitKey, String(count + 1), { expirationTtl: 3600 });
+  const type = Object.hasOwn(LEAD_TYPES, q.type) ? LEAD_TYPES[q.type] : 'не указан';
+  const item = { event: 'site-lead', name, phone, type, lang: line(q.lang, 5), page: line(q.page, 200), from: line(q.from, 200) };
+  await env.BOT.put(`lead:${Date.now()}:site`, JSON.stringify({ ...item, at: new Date().toISOString() }));
+  const sent = await notifyAdmin(env, `🔥 ЗАЯВКА С САЙТА\nИмя: ${name}\nТелефон: ${phone}\nБизнес: ${type}\nЯзык: ${item.lang}\nСтраница: ${item.page}${item.from ? `\nПришёл с: ${item.from}` : ''}`);
+  // null: получатель ещё не зарегистрирован, заявка ждёт в очереди; undefined: Telegram не принял сообщение
+  return sent === undefined ? res({ error: 'telegram' }, 502) : res({ ok: true });
+}
+
 // Сообщение Азату. Пока он не зарегистрировался через /admin, сообщения копятся в очереди
 // и уходят ему сразу после регистрации, чтобы ни одна заявка не потерялась.
 async function notifyAdmin(env, text, replyTo) {
@@ -155,6 +185,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname.startsWith('/chat/')) return chat(req, env, url);
+    if (url.pathname === '/lead') return lead(req, env);
     if (req.method !== 'POST' || req.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.TG_SECRET)
       return new Response('EVNWEB bot', { status: 403 });
     const u = await req.json().catch(() => ({}));
