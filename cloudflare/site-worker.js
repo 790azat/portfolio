@@ -1,5 +1,5 @@
 // Сайт на Cloudflare: файлы из site/ отдаются с ближайшего узла (есть в Ереване), без медленного Apache на SmartApe.
-// Скрипт вызывается только для адресов, которым не нашёлся файл один в один: /, /ru/, /ru, несуществующие.
+// Скрипт вызывается для адресов, которым не нашёлся файл один в один (/, /ru/, /ru, несуществующие), и для папок с видео.
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -9,6 +9,11 @@ export default {
     }
     const get = (path) => env.ASSETS.fetch(new Request(new URL(path, url), req));
     if (/\.mp4$/i.test(url.pathname)) return video(req, env);
+    // картинки и другие файлы рядом с видео: для /assets/video/ и /m/ скрипт вызывается раньше файлов (run_worker_first)
+    if (/\.[a-z0-9]+$/i.test(url.pathname)) {
+      const r = await env.ASSETS.fetch(req);
+      if (r.status !== 404) return r;
+    }
     if (url.pathname.endsWith('/')) {
       const r = await get(url.pathname + 'index.html');
       if (r.status !== 404) return r;
