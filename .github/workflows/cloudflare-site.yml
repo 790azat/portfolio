@@ -14,8 +14,8 @@ jobs:
     env:
       # ветки preview/** выкладываются отдельно, чтобы показать дизайн до слияния
       NAME: ${{ github.ref_name == 'main' && 'evnweb-site' || 'evnweb-preview' }}
-      # домены подключаем только к основному сайту, не к предпросмотру
-      DOMAINS: ${{ github.ref_name == 'main' && '--domain evnweb.am --domain www.evnweb.am' || '' }}
+      # домен подключаем только к основному сайту. Маршруты действуют, когда у записей evnweb.am и www в Cloudflare включено оранжевое облако
+      ROUTES: ${{ github.ref_name == 'main' && '--route evnweb.am/* --route www.evnweb.am/*' || '' }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
@@ -23,7 +23,7 @@ jobs:
       - name: Проверка сайта
         run: python3 scripts/check.py
       - name: Выкладка
-        run: cd cloudflare && npx -y wrangler@4 deploy --name $NAME $DOMAINS
+        run: cd cloudflare && set -f && npx -y wrangler@4 deploy --name $NAME $ROUTES
       - name: Настройки домена (HTTPS всегда, TLS не ниже 1.2)
         if: github.ref_name == 'main'
         run: |
@@ -46,7 +46,9 @@ jobs:
           }
           check / 200; check /ru/ 200; check /en/ 200; check /ru 301; check /net-takoj-stranicy 404
           check /sitemap.xml 200; check /google371e404e461e2dc3.html 200; check /assets/video/evnweb-ru.mp4 206 "-r 0-1"
-          if [ "$GITHUB_REF_NAME" = main ]; then
+          if [ "$GITHUB_REF_NAME" = main ] && ! curl -sI https://evnweb.am/robots.txt | grep -qi '^server: cloudflare'; then
+            echo "::warning::evnweb.am пока идёт на SmartApe: включите оранжевое облако у записей evnweb.am и www"
+          elif [ "$GITHUB_REF_NAME" = main ]; then
             for U in https://evnweb.am; do check / 200; check /ru/ 200; check /robots.txt 200; check /m/portfolio-video/evnweb-portfolio-hy.mp4 206 "-r 0-1"; done
             U=https://www.evnweb.am; check / 301; U=http://evnweb.am; check /ru/ 301
             curl -sI https://evnweb.am/ | grep -iE '^(server|strict|content-sec|x-frame)' || true

@@ -3,3 +3,4 @@ node_modules/
 __pycache__/
 site/bot/config.php
 site/bot/data/
+.wrangler/
