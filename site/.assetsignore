@@ -1,5 +1,3 @@
-# не выкладываем на Cloudflare: PHP-бот, настройки Apache и ролики больше 25 МБ (лимит Cloudflare)
+# не выкладываем на Cloudflare: PHP-бот и настройки Apache. Ролики держим меньше 25 МБ (лимит Cloudflare)
 bot
 .htaccess
-m/portfolio-video/*.mp4
-m/2026-09-glavnoe/01-reel/reel.mp4
