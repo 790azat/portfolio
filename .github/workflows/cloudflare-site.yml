@@ -1,0 +1,36 @@
+name: Сайт на Cloudflare
+# Быстрая копия сайта: https://evnweb-site.<поддомен>.workers.dev. Когда домен будет подключён к Cloudflare, она станет основной.
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'cloudflare/**', '.github/workflows/cloudflare-site.yml']
+  workflow_dispatch:
+
+concurrency: cloudflare-site
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Проверка сайта
+        run: python3 scripts/check.py
+      - name: Выкладка
+        run: cd cloudflare && npx -y wrangler@4 deploy
+      - name: Проверка, что копия открывается
+        run: |
+          U=https://evnweb-site.vip-azatazat.workers.dev
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$U/" || true); [ "$code" = 200 ] && break; sleep 10
+          done
+          fail=0
+          for pair in "/ 200" "/ru/ 200" "/en/ 200" "/ru 301" "/net-takoj-stranicy 404" "/sitemap.xml 200" "/google371e404e461e2dc3.html 200"; do
+            set -- $pair
+            got=$(curl -s -o /dev/null -w '%{http_code} %{time_starttransfer}' "$U$1"); echo "$1: $got"
+            [ "${got%% *}" = "$2" ] || fail=1
+          done
+          echo "видео по частям: $(curl -s -o /dev/null -r 0-1 -w '%{http_code}' "$U/assets/video/evnweb-ru.mp4")"
+          exit $fail

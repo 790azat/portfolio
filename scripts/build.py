@@ -142,6 +142,7 @@ def build():
         values = {
             "lang": lang, "root": root, "url": BASE + folder, "og_locale": locale,
             "alternates": alternates, "switcher": switcher, "tg_icon": TG_ICON,
+            "video_lang": "hy" if lang == "hy" else "ru",  # английской озвучки нет
             "redirect": REDIRECT if lang == "hy" else "",
             "og_alternates": "\n".join(f'<meta property="og:locale:alternate" content="{loc}">'
                                        for code, (_, _, loc) in LANGS.items() if code != lang),

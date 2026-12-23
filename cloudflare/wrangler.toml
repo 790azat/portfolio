@@ -1,0 +1,10 @@
+name = "evnweb-site"
+main = "site-worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[assets]
+directory = "../site"
+binding = "ASSETS"
+html_handling = "none"
+not_found_handling = "none"

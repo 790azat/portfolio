@@ -24,3 +24,9 @@
 ## Локальный просмотр
 
     cd site && python3 -m http.server 8080
+
+## Заявки, видео и копия на Cloudflare
+
+- Форма «Оставить заявку» (`#lead`) отправляет заявку в `bot/worker.js` (`/lead`), Азат получает её в Telegram.
+- Главное видео для страницы: лёгкие копии в `site/assets/video/` (720×1280), полные ролики остаются в `site/m/portfolio-video/`.
+- `cloudflare/` и `.github/workflows/cloudflare-site.yml`: копия сайта на Cloudflare, пока закрыта от поиска. Нужна, потому что SmartApe отдаёт HTML 4–14 секунд.

@@ -71,7 +71,7 @@ jobs:
           LFTP_PASSWORD="$PASS" lftp --env-password -u "$USER" -p "$PORT" "sftp://$HOST" -e "
             set sftp:auto-confirm yes;
             set net:max-retries 3; set net:timeout 30;
-            mirror -R --delete --verbose --parallel=4 --exclude-glob .well-known/ --exclude-glob bot/data/ --exclude-glob .deployed-sha site/ $REMOTE/;
+            mirror -R --delete --verbose --parallel=4 --exclude-glob .well-known/ --exclude-glob bot/data/ --exclude-glob .deployed-sha --exclude-glob _headers --exclude-glob .assetsignore site/ $REMOTE/;
             bye"
           # Запоминаем выложенный коммит (только после успешной заливки)
           echo "$GITHUB_SHA" > /tmp/deployed-sha
@@ -84,7 +84,7 @@ jobs:
               set sftp:auto-confirm yes;
               set net:max-retries 3; set net:timeout 30;
               mkdir -p -f $MIRROR;
-              mirror -R --delete --parallel=4 --exclude-glob .well-known/ --exclude-glob bot/data/ --exclude-glob .deployed-sha site/ $MIRROR/;
+              mirror -R --delete --parallel=4 --exclude-glob .well-known/ --exclude-glob bot/data/ --exclude-glob .deployed-sha --exclude-glob _headers --exclude-glob .assetsignore site/ $MIRROR/;
               bye" && echo "Копия выложена в $MIRROR" || echo "::warning::Не удалось выложить копию в $MIRROR"
           fi
       - name: "Сообщить поисковикам об обновлении (IndexNow — Bing, Яндекс и др.)"

@@ -39,7 +39,9 @@
     const a = e.target.closest('a[href]');
     if (!a || typeof window.ym !== 'function') return;
     const g = goals.find(([part]) => a.getAttribute('href').includes(part));
-    if (g) window.ym(113109354, 'reachGoal', g[1]);
+    // место на странице и язык: видно, какой блок приводит клиентов
+    var box = a.closest('section[id],header,footer');
+    if (g) window.ym(113109354, 'reachGoal', g[1], { place: box ? box.id || box.className.split(' ')[0] : a.className || 'page', page: location.pathname });
   });
   // Запоминаем выбранный язык: с главной армянской страницы человек потом сразу попадает на свой язык
   document.querySelectorAll('.lang a').forEach(function (a) {
@@ -115,4 +117,39 @@
   if (!st) return;
   function fit() { st.style.setProperty('--k', Math.min(1, st.clientWidth / 600)); }
   fit(); window.addEventListener('resize', fit);
+})();
+// Главное видео: грузится только по нажатию
+(function () {
+  var f = document.querySelector('.vid__frame');
+  if (!f) return;
+  var v = f.querySelector('video'), b = f.querySelector('.vid__play');
+  b.addEventListener('click', function () {
+    b.hidden = true; b.style.display = 'none'; v.controls = true; v.play(); v.focus();
+    if (window.ym) window.ym(113109354, 'reachGoal', 'video', { page: location.pathname });
+  });
+})();
+// Форма заявки: уходит Азату в Telegram через бота на Cloudflare (bot/worker.js, /lead)
+(function () {
+  var form = document.getElementById('lead');
+  if (!form) return;
+  var msg = form.querySelector('.req__msg'), btn = form.querySelector('button'), e = form.elements;
+  function bad(el, on) { if (on) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); return on; }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var digits = e.phone.value.replace(/\D/g, '').length;
+    var n = bad(e.name, !e.name.value.trim()), p = bad(e.phone, digits < 8 || digits > 15);
+    if (n || p) { msg.textContent = form.dataset.bad; (n ? e.name : e.phone).focus(); return; }
+    msg.textContent = ''; btn.disabled = true;
+    var stop = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (stop) stop.abort(); }, 15000);
+    fetch('https://evnweb-bot.vip-azatazat.workers.dev/lead', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: stop ? stop.signal : undefined,
+      body: JSON.stringify({ name: e.name.value.trim(), phone: e.phone.value.trim(), type: e.type.value, website: e.website.value,
+        lang: document.documentElement.lang, page: location.pathname, from: document.referrer })
+    }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function () {
+      form.querySelector('.req__in').hidden = true;
+      var ok = form.querySelector('.req__ok'); ok.hidden = false; ok.focus();
+      if (window.ym) window.ym(113109354, 'reachGoal', 'lead', { type: e.type.value || 'none', page: location.pathname });
+    }).catch(function () { msg.textContent = form.dataset.err; }).then(function () { clearTimeout(timer); btn.disabled = false; });
+  });
 })();
