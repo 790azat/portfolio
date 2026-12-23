@@ -26,6 +26,12 @@ LANGS = {
 
 # Иконки кнопок: в каждой кнопке сначала иконка, потом текст
 ICONS = {
+    "restaurant-website": '<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7M17 14c-2 0-3-2-3-5s1.2-6 3-6v11Z"/>',
+    "hotel-website": '<path d="M3 5v14M3 15h18v4M21 15v-2a4 4 0 0 0-4-4h-6v6"/><circle cx="7" cy="11" r="2"/>',
+    "online-shop": '<path d="M2 4h3l2.5 11H18l2.5-8H6"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',
+    "online-booking": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/>',
+    "mobile-apps": '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/>',
+    "insta": '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>',
     "services": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12.5h18"/>',
     "systems": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
     "faq": '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.2.9-1.2 1.8M12 16.8h.01"/>',
@@ -37,8 +43,9 @@ ICONS = {
     "pdf": '<path d="M14 2H6a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7l-5-5Z"/><path d="M14 2v5h5M12 11v6M9 14.5l3 3 3-3"/>',
     "phone": '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/>',
 }
-ICONS = {f"i_{k}": f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{v}</svg>' for k, v in ICONS.items()}
-TG_ICON = ('<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.8 19c-.2 1-.9 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.9 13 '
+# width/height — размер по умолчанию: без них иконка без стилей растягивается на всю ширину
+ICONS = {f"i_{k}": f'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{v}</svg>' for k, v in ICONS.items()}
+TG_ICON = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.8 19c-.2 1-.9 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.9 13 '
            '2.4 11.6c-1-.3-1-1 .2-1.5L20.5 3.2c.8-.3 1.6.2 1.4 1.1Z"/></svg>')
 
 # Армянская версия на главной: если человек раньше выбрал русский или английский, сразу открываем его язык.
@@ -298,7 +305,7 @@ def build():
                 "jsonld": ld, "content": content,
                 "tiles": "\n".join(tile(x, lang, full=True) for x in SERVICES),
                 "works6": "\n".join(work(next(p for p in PROJECTS if p["key"] == k)) for k in HOME_WORKS),
-                "foot_services": "".join(f'<a href="{base}{x["slug"]}/">{esc(x["name"][lang])}</a>' for x in SERVICES),
+                "foot_services": "".join(f'<a href="{base}{x["slug"]}/">{ICONS["i_" + x["slug"]]}{esc(x["name"][lang])}</a>' for x in SERVICES),
             }
 
             def sub(m):

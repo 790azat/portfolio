@@ -409,3 +409,7 @@ a, button, summary, input, select { touch-action: manipulation; }
 @media (max-width: 1399px) { html[lang="hy"] .top__tel { display: none; } }
 @media (max-width: 1220px) { html[lang="hy"] .nav { display: none; } html[lang="hy"] .lang { margin-left: auto; } html[lang="hy"] .menu { display: block; } }
 html[lang="hy"] .nav { gap: 15px; } html[lang="hy"] .nav a { gap: 6px; font-size: .94rem; }
+
+/* иконки в подвале */
+.foot nav a { display: flex; align-items: center; gap: 11px; }
+.foot nav svg { width: 19px; height: 19px; flex: none; color: #f0666c; }
