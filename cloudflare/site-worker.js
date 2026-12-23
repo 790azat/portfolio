@@ -3,7 +3,10 @@
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (url.hostname === 'www.evnweb.am') { url.hostname = 'evnweb.am'; return Response.redirect(url.href, 301); }
+    // один адрес: https://evnweb.am
+    if (url.hostname.endsWith('evnweb.am') && (url.hostname !== 'evnweb.am' || url.protocol === 'http:')) {
+      url.hostname = 'evnweb.am'; url.protocol = 'https:'; return Response.redirect(url.href, 301);
+    }
     const get = (path) => env.ASSETS.fetch(new Request(new URL(path, url), req));
     if (/\.mp4$/i.test(url.pathname)) return video(req, env);
     if (url.pathname.endsWith('/')) {
@@ -14,7 +17,9 @@ export default {
       if (r.status !== 404) { url.pathname += '/'; return Response.redirect(url.href, 301); }
     }
     const nf = await env.ASSETS.fetch(new Request(new URL('/404.html', url)));
-    return new Response(nf.body, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' } });
+    const headers = new Headers(nf.headers);
+    headers.set('X-Robots-Tag', 'noindex'); headers.delete('ETag'); headers.set('Cache-Control', 'no-store');
+    return new Response(nf.body, { status: 404, headers });
   },
 };
 
