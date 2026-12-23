@@ -1,0 +1,4 @@
+Contact: https://evnweb.am/#contacts
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: hy, ru, en
+Canonical: https://evnweb.am/.well-known/security.txt

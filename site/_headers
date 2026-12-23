@@ -1,3 +1,12 @@
+# Безопасность: адреса Яндекса нужны Метрике и её Вебвизору, evnweb-bot — чату и форме заявки
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://mc.yandex.com https://mc.yandex.by https://mc.yandex.com.am https://mc.yandex.com.ge https://mc.yandex.kz https://mc.webvisor.com https://mc.webvisor.org https://yastatic.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://mc.yandex.ru https://mc.yandex.com https://mc.yandex.by https://mc.yandex.com.am https://mc.yandex.com.ge https://mc.yandex.kz https://mc.webvisor.com https://mc.webvisor.org; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://evnweb-bot.vip-azatazat.workers.dev wss://evnweb-bot.vip-azatazat.workers.dev https://mc.yandex.ru https://mc.yandex.com https://mc.yandex.by https://mc.yandex.com.am https://mc.yandex.com.ge https://mc.yandex.kz https://mc.webvisor.com https://mc.webvisor.org wss://mc.yandex.ru wss://mc.yandex.com wss://mc.yandex.by wss://mc.yandex.com.am wss://mc.yandex.com.ge wss://mc.yandex.kz wss://mc.webvisor.com wss://mc.webvisor.org; frame-src 'self' blob: https://mc.yandex.ru https://mc.yandex.com https://mc.yandex.by https://mc.yandex.com.am https://mc.yandex.com.ge https://mc.yandex.kz https://mc.webvisor.com https://mc.webvisor.org; worker-src 'self' blob:; frame-ancestors 'self' https://metrika.yandex.ru https://metrika.yandex.com https://metrica.yandex.com https://metrica.yandex.ru https://metrika.yandex https://metrica.yandex https://metrika.ya.ru https://metr.yandex.ru https://metr.yandex.com https://analytics.yandex.ru https://analytics.yandex.com; base-uri 'self'; form-action 'self' https://evnweb-bot.vip-azatazat.workers.dev; object-src 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
 https://evnweb-preview.vip-azatazat.workers.dev/*
   X-Robots-Tag: noindex
 https://evnweb-site.vip-azatazat.workers.dev/*
