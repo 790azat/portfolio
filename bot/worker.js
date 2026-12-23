@@ -28,7 +28,8 @@ const NICHES = {
 
 // Live chat на сайте: окно chat.js пишет сюда, сообщение уходит Азату в Telegram,
 // его reply кладётся в историю разговора, окно забирает её опросом.
-const ORIGINS = ['https://evnweb.am', 'https://www.evnweb.am', 'https://s18113211.smrtp.ru', 'https://evnweb-site.vip-azatazat.workers.dev'];
+const ORIGINS = ['https://evnweb.am', 'https://www.evnweb.am', 'https://s18113211.smrtp.ru', 'https://evnweb-site.vip-azatazat.workers.dev',
+  'https://evnweb-preview.vip-azatazat.workers.dev'];
 const CHAT_TTL = 60 * 60 * 24 * 30;
 
 function tg(env) {
