@@ -399,3 +399,13 @@ a, button, summary, input, select { touch-action: manipulation; }
 .big-phone { gap: 12px; } .big-phone svg { width: .8em; height: .8em; flex: none; }
 @media (max-width: 1240px) { .top__tel { display: none; } }
 @media (max-width: 1340px) { html[lang="hy"] .top__tel { display: none; } }
+
+/* иконки в меню */
+.nav a { display: inline-flex; align-items: center; gap: 7px; }
+.nav svg { width: 18px; height: 18px; flex: none; color: var(--red); }
+.menu nav a { display: flex; align-items: center; gap: 12px; } .menu nav svg { width: 21px; height: 21px; flex: none; color: var(--red); }
+@media (max-width: 1340px) { .nav { gap: 20px; } }
+@media (min-width: 1400px) { .top__in { max-width: 1340px; } }
+@media (max-width: 1399px) { html[lang="hy"] .top__tel { display: none; } }
+@media (max-width: 1220px) { html[lang="hy"] .nav { display: none; } html[lang="hy"] .lang { margin-left: auto; } html[lang="hy"] .menu { display: block; } }
+html[lang="hy"] .nav { gap: 15px; } html[lang="hy"] .nav a { gap: 6px; font-size: .94rem; }
