@@ -366,3 +366,27 @@ a, button, summary, input, select { touch-action: manipulation; }
 .marq { position: relative; z-index: 2; border-top: 1px solid rgba(255,255,255,.12); padding-top: 22px; padding-bottom: 26px; display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: center; align-items: center; color: #a89d9e; font: 800 1.08rem/1.4 var(--head); }
 .marq small { font: 500 .9rem/1.4 var(--sans); color: #b5abaa; }
 @media (max-width: 900px) { .hero--dark .hero__in { padding-bottom: 28px; min-height: 0; gap: 36px; } .stage { width: 100%; max-width: 600px; } .marq { justify-content: flex-start; gap: 8px 22px; font-size: .98rem; } .marq small { flex-basis: 100%; } }
+
+/* карточки на главной: список того, что получает бизнес, и телефон крупнее, чтобы не было пустых мест */
+.tile__list { margin: 22px 0 24px; max-width: 54%; display: grid; gap: 11px; font-weight: 600; font-size: 1rem; line-height: 1.35; }
+.tile__list li { position: relative; padding-left: 30px; }
+.tile__list li:before { content: ""; position: absolute; left: 0; top: .1em; width: 19px; height: 19px; border-radius: 50%; background: rgba(255,255,255,.22); }
+.tile__list li:after { content: ""; position: absolute; left: 5px; top: .42em; width: 9px; height: 5px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.tile--gold .tile__list li:before { background: rgba(20,19,22,.14); } .tile--other .tile__list li:before { background: rgba(200,50,58,.14); } .tile--other .tile__list li:after { color: var(--red); }
+.tile__wins { position: absolute; right: -34px; top: 40px; bottom: 0; width: 44%; }
+.tile__wins img { position: absolute; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 12px; border: 3px solid #fff; border-top: 14px solid #2b282b; box-shadow: 0 20px 36px -16px rgba(20,10,8,.55); transition: transform .35s ease; }
+.tile__wins img:nth-child(1) { top: 0; right: 0; transform: rotate(4deg); } .tile__wins img:nth-child(2) { top: 29%; right: 18px; transform: rotate(-4deg); } .tile__wins img:nth-child(3) { top: 59%; right: -4px; transform: rotate(3deg); }
+.tile--other:hover .tile__wins img:nth-child(2) { transform: rotate(-4deg) translateY(-10px); }
+.tile--other h3, .tile--other p { max-width: 54%; }
+@media (min-width: 1161px) { .tiles:not(.tiles--4) .tile { min-height: 404px; } .tiles:not(.tiles--4) .tile__art { top: 40px; right: 30px; } .tiles:not(.tiles--4) .tile__art .phone { width: 212px; } .tiles:not(.tiles--4) .tile__art .phone + .phone { margin-left: -138px; } }
+@media (max-width: 700px) { .tile__list { margin: 16px 0 18px; gap: 8px; max-width: 58%; font-size: .93rem; } .tile__list li { padding-left: 26px; } .tile--other h3 { max-width: 60%; } .tile--other p { max-width: 58%; } .tile--other .tile__go { margin-top: auto; } .tile__wins { right: -40px; top: 34px; } }
+@media (min-width: 1161px) { .tile:has(.phone + .phone) .tile__list { max-width: 41%; } }
+@media (max-width: 370px) { .tiles:not(.tiles--4) .tile h3 { font-size: 1.12rem; max-width: 64%; overflow-wrap: normal; } }
+@media (min-width: 1161px) {
+  .tiles:not(.tiles--4) .tile:has(.phone + .phone) h3 { max-width: 44%; }
+  .tiles--4 .tile:nth-child(n) { padding-bottom: 0; }
+  .tiles--4 .tile .tile__go { margin: 14px 0 24px; }
+  .tiles--4 .tile .tile__art { position: relative; inset: auto; width: auto; height: 236px; margin-top: auto; display: flex; justify-content: center; align-items: flex-start; overflow: visible; }
+  .tiles--4 .tile .tile__art .phone { width: 172px; flex: none; }
+  .tiles--4 .tile .tile__art .phone + .phone { margin-left: -118px; }
+}

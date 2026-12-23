@@ -150,10 +150,12 @@ def art(s, lang):
             f'<div class="phone">{img(s["phone"])}</div>{note}</div>')
 
 
-def tile(s, lang):
+def tile(s, lang, full=False):
     imgs = [phone_src(x, lang) for x in s["phones"][:2]] if s.get("phones") else [s["phone"]]
     shots = "".join(f'<span class="phone"><img src="{{{{root}}}}assets/img/{x}" alt="" loading="lazy"></span>' for x in imgs)
-    return (f'    <a class="tile tile--{s["tone"]}" href="{{{{base}}}}{s["slug"]}/"><h3>{esc(s["name"][lang])}</h3><p>{esc(s["short"][lang])}</p>'
+    # на главной в карточке ещё и список: что получает этот бизнес
+    feats = '<ul class="tile__list">' + "".join(f'<li>{esc(f[lang][0])}</li>' for f in s["feats"][:4]) + "</ul>" if full else ""
+    return (f'    <a class="tile tile--{s["tone"]}" href="{{{{base}}}}{s["slug"]}/"><h3>{esc(s["name"][lang])}</h3><p>{esc(s["short"][lang])}</p>{feats}'
             f'<span class="tile__go">{{{{b_more}}}}</span><span class="tile__art" aria-hidden="true">{shots}</span></a>')
 
 
@@ -280,7 +282,7 @@ def build():
                 "preload": "\n".join(f'<link rel="preload" href="{root}assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>'
                                      for f in PRELOAD[lang]),
                 "jsonld": ld, "content": content,
-                "tiles": "\n".join(tile(x, lang) for x in SERVICES),
+                "tiles": "\n".join(tile(x, lang, full=True) for x in SERVICES),
                 "works6": "\n".join(work(next(p for p in PROJECTS if p["key"] == k)) for k in HOME_WORKS),
                 "foot_services": "".join(f'<a href="{base}{x["slug"]}/">{esc(x["name"][lang])}</a>' for x in SERVICES),
             }
