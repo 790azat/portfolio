@@ -179,7 +179,7 @@ def service_page(s, lang):
         cells = "".join(f'<figure><button data-full="{{{{root}}}}assets/img/{full}" data-cap="{{{{{cap}}}}}" aria-label="{{{{{cap}}}}}">'
                         f'<img src="{{{{root}}}}assets/img/{prev}" alt="{{{{{cap}}}}}" loading="lazy"></button><figcaption>{{{{{cap}}}}}</figcaption></figure>'
                         for full, prev, cap in s["shots"])
-        shots = (f'<section class="section section--sand"><div class="wrap"><div class="head"><h2>{{{{s_look}}}}</h2><p>{{{{s_demo}}}}</p></div>'
+        shots = (f'<section class="section section--soft"><div class="wrap"><div class="head"><h2>{{{{s_look}}}}</h2><p>{{{{s_demo}}}}</p></div>'
                  f'<div class="shots" data-g>{cells}</div></div></section>\n')
     works = "\n".join(work(next(p for p in PROJECTS if p["key"] == k)) for k in s["projects"])
     others = "\n".join(tile(o, lang) for o in SERVICES if o is not s)
@@ -191,7 +191,7 @@ def service_page(s, lang):
             f'<section class="section"><div class="wrap"><div class="head"><h2>{{{{s_feats}}}}</h2></div><ul class="feats feats--{s["tone"]}">{feats}</ul></div></section>\n'
             f'{shots}'
             f'<section class="section"><div class="wrap"><div class="head"><h2>{{{{steps_title}}}}</h2><p>{{{{steps_lead}}}}</p></div>{STEPS}</div></section>\n'
-            f'<section class="section section--sand"><div class="wrap"><div class="head"><h2>{{{{s_exist}}}}</h2></div><div class="works">\n{works}\n</div>'
+            f'<section class="section section--soft"><div class="wrap"><div class="head"><h2>{{{{s_exist}}}}</h2></div><div class="works">\n{works}\n</div>'
             f'<p class="more"><a class="btn btn--line" href="{{{{works_url}}}}">{{{{w_all}}}}</a></p></div></section>\n'
             f'<section class="section section--faq" id="faq"><div class="wrap faq"><div><h2>{{{{faq_title}}}}</h2><p>{{{{faq_lead}}}}</p></div><div>{faq}</div></div></section>\n'
             f'<section class="section section--last"><div class="wrap"><div class="head"><h2>{{{{s_other}}}}</h2></div><div class="tiles tiles--4">\n{others}\n</div></div></section>\n')
@@ -212,7 +212,7 @@ def works_page():
     rest = "\n".join(work(p) for p in PROJECTS if p["key"] not in dict(CASES))
     return (f'<section class="section section--page"><div class="wrap"><nav class="crumbs"><a href="{{{{home}}}}">{{{{n_home}}}}</a><span aria-hidden="true">/</span><span>{{{{n_works}}}}</span></nav>'
             f'<div class="head"><h1>{{{{w_title}}}}</h1><p>{{{{w_lead}}}}</p></div></div></section>\n'
-            f'<section class="section section--sand"><div class="wrap"><div class="head"><h2>{{{{c_title}}}}</h2></div>{cases}</div></section>\n'
+            f'<section class="section section--soft"><div class="wrap"><div class="head"><h2>{{{{c_title}}}}</h2></div>{cases}</div></section>\n'
             f'<section class="section"><div class="wrap"><div class="head"><h2>{{{{w_all}}}}</h2></div><div class="works">\n{rest}\n</div></div></section>\n')
 
 
