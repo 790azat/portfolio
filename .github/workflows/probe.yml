@@ -1,0 +1,15 @@
+name: Проба Cloudflare
+on: {push: {branches: ['probe/**']}}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    env: {T: '${{ secrets.CLOUDFLARE_API_TOKEN }}', ACC: '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}'}
+    steps:
+      - run: |
+          api() { curl -s -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4$1"; }
+          Z=$(api "/zones?name=evnweb.am"); echo "$Z" | jq -c '{success,errors,r:[.result[]?|{status,name,permissions}]}'
+          ID=$(echo "$Z" | jq -r '.result[0].id // empty')
+          if [ -n "$ID" ]; then for p in workers/routes dns_records settings/ssl settings/min_tls_version settings/always_use_https ssl/certificate_packs?status=all; do echo "== $p"; api "/zones/$ID/$p" | jq -c 'if (.result|type)=="array" then {success,errors,r:[.result[]|{type,name,content,proxied,status,hosts,pattern,script}]} else {success,errors,v:.result.value} end'; done; fi
+          echo "== domains"; api "/accounts/$ACC/workers/domains" | jq -c '{success,errors,r:[.result[]?|{hostname,service}]}'
+          for h in evnweb.am www.evnweb.am; do echo "== edge $h"; echo | timeout 10 openssl s_client -connect 104.16.0.1:443 -servername $h 2>&1 | grep -E 'subject=|issuer=|alert|Verify return' | head -4; done
+          dig +short NS evnweb.am @1.1.1.1; dig +trace NS evnweb.am 2>/dev/null | tail -6
