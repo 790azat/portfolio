@@ -26,6 +26,9 @@ LANGS = {
 
 # Иконки кнопок: в каждой кнопке сначала иконка, потом текст
 ICONS = {
+    "services": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12.5h18"/>',
+    "systems": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    "faq": '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.2.9-1.2 1.8M12 16.8h.01"/>',
     "ask": '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/>',
     "send": '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/>',
     "eye": '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
@@ -271,8 +274,8 @@ def build():
                 + (' class="on" aria-current="page"' if code == lang else "") + f">{label}</a>"
                 for code, (d, label, _) in LANGS.items()) + "</div>"
             anchor = "" if kind == "home" else home
-            nav = (f'<a href="{anchor}#services">{t("n_services")}</a><a href="{base}works/"{" aria-current=page" if kind == "works" else ""}>{t("n_works")}</a>'
-                   f'<a href="{anchor}#systems">{t("n_systems")}</a><a href="{anchor if kind != "service" else ""}#faq">{t("n_faq")}</a>')
+            nav = (f'<a href="{anchor}#services">{ICONS["i_services"]}{t("n_services")}</a><a href="{base}works/"{" aria-current=page" if kind == "works" else ""}>{ICONS["i_grid"]}{t("n_works")}</a>'
+                   f'<a href="{anchor}#systems">{ICONS["i_systems"]}{t("n_systems")}</a><a href="{anchor if kind != "service" else ""}#faq">{ICONS["i_faq"]}{t("n_faq")}</a>')
             if kind == "home":
                 title, desc, og, content = t("title"), t("description"), t("og_description"), home_tpl
                 ld = jsonld(lang, strings, url)
