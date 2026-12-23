@@ -5,6 +5,7 @@ export default {
     const url = new URL(req.url);
     if (url.hostname === 'www.evnweb.am') { url.hostname = 'evnweb.am'; return Response.redirect(url.href, 301); }
     const get = (path) => env.ASSETS.fetch(new Request(new URL(path, url), req));
+    if (/\.mp4$/i.test(url.pathname)) return video(req, env);
     if (url.pathname.endsWith('/')) {
       const r = await get(url.pathname + 'index.html');
       if (r.status !== 404) return r;
@@ -16,3 +17,19 @@ export default {
     return new Response(nf.body, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' } });
   },
 };
+
+// Safari на iPhone запрашивает видео кусками (Range) и без ответа 206 его не играет, а файлы Cloudflare отдаёт только целиком
+async function video(req, env) {
+  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('Range') || '');
+  const r = await env.ASSETS.fetch(new Request(req.url, { method: req.method === 'HEAD' ? 'HEAD' : 'GET' }));
+  const h = new Headers(r.headers);
+  h.set('Accept-Ranges', 'bytes');
+  if (!r.ok || req.method === 'HEAD' || !range || (!range[1] && !range[2])) return new Response(r.body, { status: r.status, headers: h });
+  const buf = await r.arrayBuffer(), size = buf.byteLength;
+  const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+  const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+  if (start > end) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  h.set('Content-Range', `bytes ${start}-${end}/${size}`);
+  h.set('Content-Length', String(end - start + 1));
+  return new Response(buf.slice(start, end + 1), { status: 206, headers: h });
+}
