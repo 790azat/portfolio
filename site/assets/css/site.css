@@ -390,3 +390,12 @@ a, button, summary, input, select { touch-action: manipulation; }
   .tiles--4 .tile .tile__art .phone { width: 172px; flex: none; }
   .tiles--4 .tile .tile__art .phone + .phone { margin-left: -118px; }
 }
+
+/* в каждой кнопке и ссылке-действии сначала иконка, потом текст */
+.link, .tile__go, .top__tel, .big-phone { display: inline-flex; align-items: center; gap: 8px; }
+.tile__go { align-self: flex-start; }
+.link svg, .tile__go svg, .top__tel svg { width: 19px; height: 19px; flex: none; }
+.link svg, .top__tel svg { color: var(--red); } .top__tel { flex: none; } html[lang="hy"] .top__tel { font-size: .94rem; }
+.big-phone { gap: 12px; } .big-phone svg { width: .8em; height: .8em; flex: none; }
+@media (max-width: 1240px) { .top__tel { display: none; } }
+@media (max-width: 1340px) { html[lang="hy"] .top__tel { display: none; } }

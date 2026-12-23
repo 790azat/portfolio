@@ -25,10 +25,10 @@
     '.evc{position:fixed;right:18px;bottom:86px;z-index:40;width:min(360px,calc(100vw - 32px));height:min(520px,calc(100vh - 120px));background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;font:15px/1.45 var(--sans,system-ui);color:#1b2124}' +
     '.evc.open{display:flex}.evc-h{background:var(--accent,#c8323a);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}.evc-t{flex:1;display:flex;flex-direction:column;line-height:1.25}.evc-t b{font-size:1.02rem}.evc-t small{opacity:.8;font-size:.8rem}' +
     '.evc-av{position:relative;width:40px;height:40px;flex:none}.evc-av img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#fff;display:block}.evc-on{position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;background:#2ecc71;border:2px solid var(--accent,#c8323a);display:none}.evc.live .evc-on{display:block}.evc-h button{background:none;border:0;color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;padding:0 4px}' +
-    '.evc-l{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#f6f4ef}' +
+    '.evc-l{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#f3f3f5}' +
     '.evc-m{max-width:85%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}.evc-a{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}.evc-v{background:var(--accent,#c8323a);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}' +
     '.evc-e{font-size:.85rem;color:#b8373a;text-align:center}.evc-tg{font-size:.85rem;text-align:center;padding:6px 0 0}.evc-tg a{color:var(--accent,#c8323a)}' +
-    '.evc-f{display:flex;gap:8px;padding:10px;border-top:1px solid #e4dfd5}.evc-f textarea{flex:1;resize:none;border:1px solid #e4dfd5;border-radius:12px;padding:9px 11px;font:inherit;height:44px;max-height:120px}.evc-f button{border:0;border-radius:12px;background:var(--accent,#c8323a);color:#fff;font:600 .95rem var(--sans,system-ui);padding:0 14px;cursor:pointer}.evc-f button:disabled{opacity:.5}' +
+    '.evc-f{display:flex;gap:8px;padding:10px;border-top:1px solid #e4dfd5}.evc-f textarea{flex:1;resize:none;border:1px solid #e4dfd5;border-radius:12px;padding:9px 11px;font:inherit;height:44px;max-height:120px}.evc-f button{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:12px;background:var(--accent,#c8323a);color:#fff;font:600 .95rem var(--sans,system-ui);padding:0 14px;cursor:pointer}.evc-f button:disabled{opacity:.5}' +
     // На телефоне окно на весь экран; шрифт поля 16px, иначе iPhone увеличивает страницу при вводе и окно «уезжает»
     '@media (max-width:520px){.evc{left:8px;right:8px;top:8px;bottom:auto;width:auto;height:calc(100vh - 16px);height:calc(100dvh - 16px);border-radius:14px}' +
     '.evc-f textarea{font-size:16px}.evc-btn span{display:none}.evc-btn{padding:0 16px}.evc-open .evc-btn,.evc-open .fab{display:none}}';
@@ -43,7 +43,7 @@
     '<form class="evc-f"><textarea rows="1" maxlength="1500"></textarea><button type="submit"></button></form>';
   var avImg = box.querySelector('.evc-av img'), hTitle = box.querySelector('.evc-t b'), hSub = box.querySelector('.evc-t small');
   var list = box.querySelector('.evc-l'), form = box.querySelector('form'), ta = box.querySelector('textarea'), sendBtn = form.querySelector('button');
-  ta.placeholder = T.ph; sendBtn.textContent = T.send;
+  ta.placeholder = T.ph; sendBtn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg><span></span>'; sendBtn.lastChild.textContent = T.send;
   document.body.appendChild(box); document.body.appendChild(btn);
 
   function bubble(text, who, cls) {
