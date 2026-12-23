@@ -1,0 +1,73 @@
+<section class="hero"><div class="wrap hero__in">
+  <div class="hero__text">
+    <h1>{{h_a}}<em>{{h_em}}</em>{{h_b}}</h1>
+    <p class="hero__lead">{{h_lead}}</p>
+    <div class="hero__cta"><a class="btn" href="#lead">{{lead_btn}}</a><a class="btn btn--line" href="https://t.me/+37493401179" target="_blank" rel="noopener">{{tg_icon}}Telegram</a></div>
+    <ul class="facts"><li>{{h_fact1}}</li><li>{{h_fact2}}</li><li>{{h_fact3}}</li></ul>
+  </div>
+  <div class="art art--red" aria-hidden="true">
+    <div class="win"><img src="{{root}}assets/img/restaurant-1-wide.webp?v=2" alt="" fetchpriority="high"></div>
+    <div class="phone"><img src="{{root}}assets/img/phones/hotel-5.webp" alt=""></div>
+    <div class="note note--1"><b>{{h_t1}}</b><span>{{h_t1p}}</span></div>
+    <div class="note note--2"><b>{{h_t2}}</b><span>{{h_t2p}}</span></div>
+  </div>
+</div></section>
+
+<section class="section" id="services"><div class="wrap">
+  <div class="head"><h2>{{b_title}}</h2><p>{{b_lead}}</p></div>
+  <div class="tiles">
+{{tiles}}
+    <a class="tile tile--other" href="#lead"><h3>{{b_other_h}}</h3><p>{{b_other_p}}</p><span class="tile__go">{{lead_btn}}</span></a>
+  </div>
+</div></section>
+
+<section class="section dark" id="video"><div class="wrap vid">
+  <div class="vid__frame"><video src="{{root}}assets/video/evnweb-{{video_lang}}.mp4" poster="{{root}}assets/video/evnweb-{{video_lang}}.webp" width="720" height="1280" preload="none" playsinline></video><button class="vid__play" type="button" aria-label="{{vid_play}}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg></button></div>
+  <div class="vid__text">
+    <h2>{{vid_title}}</h2>
+    <p class="vid__lead">{{vid_lead}}</p>
+    <ol class="vid__list"><li>{{vid_1}}</li><li>{{vid_2}}</li><li>{{vid_3}}</li></ol>
+    <a class="btn" href="#lead">{{lead_btn}}</a>
+    <p class="vid__note">{{vid_note}}</p>
+  </div>
+</div></section>
+
+<section class="section" id="works"><div class="wrap">
+  <div class="head"><h2>{{w_title}}</h2><p>{{w_lead}}</p></div>
+  <div class="works">
+{{works6}}
+  </div>
+  <p class="more"><a class="btn btn--line" href="{{works_url}}">{{w_all}}</a></p>
+</div></section>
+
+<section class="section section--sand" id="systems"><div class="wrap">
+  <div class="head"><h2>{{y_title}}</h2><p>{{sys_lead}}</p></div>
+  <ul class="systems">
+    <li><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg></i><div><h3>{{sys1_h}}</h3><p>{{sys1_p}}</p></div></li>
+    <li><i><svg viewBox="0 0 24 24"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M21 5v14"/></svg></i><div><h3>{{sys2_h}}</h3><p>{{sys2_p}}</p></div></li>
+    <li><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17 21h4v-4"/></svg></i><div><h3>{{sys3_h}}</h3><p>{{sys3_p}}</p></div></li>
+    <li><i><svg viewBox="0 0 24 24"><path d="M3 19V5M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-8v5"/><circle cx="6.5" cy="10.5" r="1.5"/></svg></i><div><h3>{{sys4_h}}</h3><p>{{sys4_p}}</p></div></li>
+    <li><i><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></i><div><h3>{{sys5_h}}</h3><p>{{sys5_p}}</p></div></li>
+    <li><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 3.5 5.5"/></svg></i><div><h3>{{sys6_h}}</h3><p>{{sys6_p}}</p></div></li>
+    <li><i><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg></i><div><h3>{{sys7_h}}</h3><p>{{sys7_p}}</p></div></li>
+    <li><i><svg viewBox="0 0 24 24"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></i><div><h3>{{sys8_h}}</h3><p>{{sys8_p}}</p></div></li>
+  </ul>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="head"><h2>{{steps_title}}</h2><p>{{steps_lead}}</p></div>
+  {{steps}}
+</div></section>
+
+<section class="section section--faq" id="faq"><div class="wrap faq">
+  <div><h2>{{faq_title}}</h2><p>{{faq_lead}}</p></div>
+  <div>
+    <details class="faq__item" open><summary><h3>{{faq1_q}}</h3></summary><p>{{faq1_a}}</p></details>
+    <details class="faq__item"><summary><h3>{{faq2_q}}</h3></summary><p>{{faq2_a}}</p></details>
+    <details class="faq__item"><summary><h3>{{faq3_q}}</h3></summary><p>{{faq3_a}}</p></details>
+    <details class="faq__item"><summary><h3>{{faq4_q}}</h3></summary><p>{{faq4_a}}</p></details>
+    <details class="faq__item"><summary><h3>{{faq5_q}}</h3></summary><p>{{faq5_a}}</p></details>
+    <details class="faq__item"><summary><h3>{{faq6_q}}</h3></summary><p>{{faq6_a}}</p></details>
+    <details class="faq__item"><summary><h3>{{faq7_q}}</h3></summary><p>{{faq7_a}}</p></details>
+  </div>
+</div></section>

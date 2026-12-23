@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{redirect}}<title>{{p_title}}</title>
+<meta name="description" content="{{p_desc}}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f8f2e9">
+<meta name="geo.region" content="AM-ER">
+<meta name="geo.placename" content="{{geo_place}}">
+<meta property="og:title" content="{{p_title}}">
+<meta property="og:description" content="{{p_og}}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://evnweb.am/assets/img/og-{{lang}}.png?v=2">
+<meta property="og:image:secure_url" content="https://evnweb.am/assets/img/og-{{lang}}.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{og_image_alt}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:site_name" content="EVNWEB">
+<meta property="og:locale" content="{{og_locale}}">
+{{og_alternates}}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{p_title}}">
+<meta name="twitter:description" content="{{p_og}}">
+<meta name="twitter:image" content="https://evnweb.am/assets/img/og-{{lang}}.png?v=2">
+<link rel="icon" href="{{root}}assets/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="{{root}}assets/img/logo-180.png" type="image/png" sizes="180x180">
+<link rel="apple-touch-icon" href="{{root}}assets/img/logo-180.png">
+<link rel="canonical" href="{{url}}">
+{{alternates}}
+{{preload}}
+<link rel="stylesheet" href="{{root}}assets/fonts/fonts.css?v=4">
+<link rel="stylesheet" href="{{root}}assets/css/site.css?v=18">
+{{jsonld}}
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=113109354', 'ym');
+
+    ym(113109354, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<noscript><div><img src="https://mc.yandex.ru/watch/113109354" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<header class="top"><div class="wrap top__in">
+  <a href="{{home}}" class="logo" aria-label="EvnWeb"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="evs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs><path d="M14.9 12.6 13.9 4.4l3.7 3.3L20 3l2.4 4.7 3.7-3.3-1 8.2Z" fill="#8f2a2e"/><circle cx="20" cy="23.6" r="13.6" fill="#d13d43"/><circle cx="20" cy="23.6" r="13.6" fill="url(#evs)"/><path d="M14.8 18.8 10.4 23.6l4.4 4.8M25.2 18.8l4.4 4.8-4.4 4.8M22 17.6l-4 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.8 18.4A10.8 10.8 0 0 1 16 13.4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/></svg><span>Evn<b>Web</b></span></a>
+  <nav class="nav" aria-label="{{n_menu}}">{{nav}}</nav>
+  {{switcher}}
+  <a class="top__tel" href="tel:+37493401179">+374 93 40-11-79</a>
+  <a class="btn btn--sm top__cta" href="#lead">{{lead_btn}}</a>
+  <details class="menu"><summary aria-label="{{n_menu}}"><i></i><i></i></summary><nav>{{nav}}<a href="tel:+37493401179">+374 93 40-11-79</a></nav></details>
+</div></header>
+<main>
+{{content}}
+<section class="contact" id="contacts"><div class="wrap contact__in">
+  <div class="contact__text">
+    <h2>{{contact_title}}</h2>
+    <a class="big-phone" href="tel:+37493401179">+374 93 40-11-79</a>
+    <p>{{contact_lead}}</p>
+    <div class="who"><img src="{{root}}assets/img/azat.webp" alt="{{ld_person}}" loading="lazy"><span><b>{{ld_person}}</b><small>{{hero_eyebrow}}</small></span></div>
+  <div class="links">
+    <a class="links__main" href="https://t.me/+37493401179" target="_blank" rel="noopener"><span class="ic" style="background:#2aa3df">{{tg_icon}}</span><span>Telegram<small>{{contact_tg}}</small></span></a>
+    <a href="https://wa.me/37493401179?text={{wa_text|url}}" target="_blank" rel="noopener"><span class="ic" style="background:#25d366"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg></span><span>WhatsApp<small>+374 93 40-11-79</small></span></a>
+    <a href="viber://chat?number=%2B37493401179"><span class="ic" style="background:#7360f2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c5.4 0 8.5 2.4 8.5 8s-3.1 8-8.5 8c-.9 0-1.8-.1-2.6-.3L6 21v-3.6c-1.8-1.3-2.5-3.5-2.5-6.9 0-5.6 3.1-8 8.5-8Z"/><path d="M9.2 7.6c-.5 0-1 .6-1 1.3 0 2.8 3.6 6.4 6.3 6.4.7 0 1.3-.5 1.3-1l-1.6-1-1 .6c-1.1-.4-2.3-1.6-2.7-2.7l.6-1-1-1.6h-.9Z"/></svg></span><span>Viber<small>+374 93 40-11-79</small></span></a>
+    <a href="mailto:vip.azatazat@gmail.com"><span class="ic" style="background:#140f10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span>Email<small>vip.azatazat@gmail.com</small></span></a>
+  </div>
+    </div>
+  <form class="req" id="lead" novalidate data-bad="{{lead_bad}}" data-err="{{lead_err}}">
+    <div class="req__in">
+      <h2 class="h3">{{lead_h}}</h2>
+      <p>{{lead_s}}</p>
+      <label><span>{{lead_name}}</span><input name="name" autocomplete="name" maxlength="80" required></label>
+      <label><span>{{lead_phone}}</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+374" maxlength="30" required></label>
+      <label><span>{{lead_type}}</span><select name="type"><option value="">{{lead_t0}}</option><option value="restoran">{{lead_t1}}</option><option value="otel">{{lead_t2}}</option><option value="magazin">{{lead_t3}}</option><option value="salon">{{lead_t4}}</option><option value="app">{{lead_t5}}</option><option value="drugoe">{{lead_t6}}</option></select></label>
+      <input class="req__hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">{{lead_send}}</button>
+      <div class="req__msg" role="alert"></div>
+      <small>{{lead_note}}</small>
+    </div>
+    <div class="req__ok" hidden tabindex="-1"><b>{{lead_ok_h}}</b><p>{{lead_ok}}</p></div>
+  </form>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap foot__in">
+  <div><a href="{{home}}" class="logo" aria-label="EvnWeb"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="evs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs><path d="M14.9 12.6 13.9 4.4l3.7 3.3L20 3l2.4 4.7 3.7-3.3-1 8.2Z" fill="#8f2a2e"/><circle cx="20" cy="23.6" r="13.6" fill="#d13d43"/><circle cx="20" cy="23.6" r="13.6" fill="url(#evs)"/><path d="M14.8 18.8 10.4 23.6l4.4 4.8M25.2 18.8l4.4 4.8-4.4 4.8M22 17.6l-4 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.8 18.4A10.8 10.8 0 0 1 16 13.4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/></svg><span>Evn<b>Web</b></span></a><p>© <span id="y">2026</span> EVNWEB · {{footer}}</p></div>
+  <nav aria-label="{{n_services}}">{{foot_services}}</nav>
+  <nav aria-label="{{nav_contacts}}"><a href="{{works_url}}">{{n_works}}</a><a href="tel:+37493401179">+374 93 40-11-79</a><a href="https://t.me/+37493401179" target="_blank" rel="noopener">Telegram</a><a href="https://www.instagram.com/evnweb/" target="_blank" rel="noopener">Instagram</a></nav>
+</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="{{lb_label}}">
+  <button class="x" aria-label="{{lb_close}}">×</button><button class="pv" aria-label="{{lb_prev}}">‹</button><button class="nx" aria-label="{{lb_next}}">›</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+</div>
+<script src="{{root}}assets/js/site.js?v=9"></script>
+<script src="{{root}}assets/js/chat.js?v=6" defer></script>
+</body>
+</html>
