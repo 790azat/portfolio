@@ -46,7 +46,7 @@ jobs:
           }
           check / 200; check /ru/ 200; check /en/ 200; check /ru 301; check /net-takoj-stranicy 404
           check /sitemap.xml 200; check /google371e404e461e2dc3.html 200; check /assets/video/evnweb-ru.mp4 206 "-r 0-1"
-          check /assets/video/evnweb-ru.webp 200; check /m/profile/cover.png 200
+          check /assets/video/cover-ru.webp 200; check /m/profile/cover.png 200
           if [ "$GITHUB_REF_NAME" = main ] && ! curl -sI https://evnweb.am/robots.txt | grep -qi '^server: cloudflare'; then
             echo "::warning::evnweb.am пока идёт на SmartApe: включите оранжевое облако у записей evnweb.am и www"
           elif [ "$GITHUB_REF_NAME" = main ]; then

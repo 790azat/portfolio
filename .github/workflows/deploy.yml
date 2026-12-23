@@ -101,7 +101,9 @@ jobs:
           for U in https://evnweb.am/ https://evnweb.am/ru/ https://evnweb.am/en/; do
             curl -sS --max-time 20 -o /dev/null -w "$U: %{http_code}\n" -I "$U" || true
           done
-          BODY=$(printf '{"host":"evnweb.am","key":"%s","keyLocation":"https://evnweb.am/%s.txt","urlList":["https://evnweb.am/","https://evnweb.am/ru/","https://evnweb.am/en/"]}' "$KEY" "$KEY")
+          # Все страницы берём из sitemap.xml, чтобы новые попадали сюда сами
+          URLS=$(grep -o '<loc>[^<]*' site/sitemap.xml | sed 's/<loc>//' | jq -R . | jq -sc .)
+          BODY=$(printf '{"host":"evnweb.am","key":"%s","keyLocation":"https://evnweb.am/%s.txt","urlList":%s}' "$KEY" "$KEY" "$URLS")
           for API in https://api.indexnow.org/indexnow https://yandex.com/indexnow; do
             CODE=$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json; charset=utf-8' -d "$BODY" "$API" || echo fail)
             echo "$API -> $CODE"

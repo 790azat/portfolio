@@ -1,17 +1,6 @@
-// Карусель проектов: копия карточек в конце ленты, чтобы она крутилась бесконечно (до привязки лайтбокса — клики работают и у копий)
-(function () {
-  var track = document.querySelector('.projects');
-  if (!track) return;
-  Array.prototype.slice.call(track.children).forEach(function (c) {
-    var k = c.cloneNode(true);
-    k.setAttribute('aria-hidden', 'true'); k.classList.add('pj--clone');
-    k.querySelectorAll('a,button').forEach(function (el) { el.setAttribute('tabindex', '-1'); });
-    track.appendChild(k);
-  });
-})();
 (function () {
   var lb = document.getElementById('lb'), img = lb.querySelector('img'), cap = lb.querySelector('figcaption');
-  var list = [], idx = 0;
+  var list = [], idx = 0, opener = null;
   function show(i) {
     idx = (i + list.length) % list.length;
     img.src = list[idx].dataset.full; img.alt = list[idx].dataset.cap; cap.textContent = list[idx].dataset.cap;
@@ -19,10 +8,10 @@
   document.querySelectorAll('[data-g]').forEach(function (g) {
     var btns = Array.prototype.slice.call(g.querySelectorAll('button'));
     btns.forEach(function (b, i) {
-      b.addEventListener('click', function () { list = btns; show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; });
+      b.addEventListener('click', function () { list = btns; show(i); opener = b; lb.classList.add('open'); document.body.style.overflow = 'hidden'; lb.querySelector('.x').focus(); });
     });
   });
-  function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+  function close() { lb.classList.remove('open'); document.body.style.overflow = ''; if (opener) opener.focus(); }
   lb.querySelector('.x').onclick = close;
   lb.querySelector('.pv').onclick = function (e) { e.stopPropagation(); show(idx - 1); };
   lb.querySelector('.nx').onclick = function (e) { e.stopPropagation(); show(idx + 1); };
@@ -32,6 +21,11 @@
     if (e.key === 'Escape') close();
     if (e.key === 'ArrowLeft') show(idx - 1);
     if (e.key === 'ArrowRight') show(idx + 1);
+    // Tab ходит только по кнопкам просмотра
+    if (e.key === 'Tab') {
+      var bs = Array.prototype.slice.call(lb.querySelectorAll('button')), at = bs.indexOf(document.activeElement);
+      e.preventDefault(); bs[(at + (e.shiftKey ? -1 : 1) + bs.length) % bs.length].focus();
+    }
   });
   // Цели Метрики: клик по способу связи (telegram, whatsapp, viber, phone, email)
   const goals = [['t.me/', 'telegram'], ['wa.me/', 'whatsapp'], ['viber:', 'viber'], ['tel:', 'phone'], ['mailto:', 'email']];
@@ -49,45 +43,68 @@
   });
   document.getElementById('y').textContent = new Date().getFullYear();
 })();
-// Карусель проектов: едет сама по кругу, стоит при наведении, касании и открытом лайтбоксе; стрелки и палец тоже листают
+// Меню на телефоне закрывается после выбора и по клику мимо
 (function () {
-  var track = document.querySelector('.projects'), lb = document.getElementById('lb');
-  if (!track) return;
-  var cards = track.children, n = cards.length / 2, pos = 0, last = 0, hold = 0, hover = false, SPEED = 45;
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function half() { return cards[n].offsetLeft - cards[0].offsetLeft; }
-  function step() { return cards[1].offsetLeft - cards[0].offsetLeft; }
-  function wrap() {
-    var h = half(), x = track.scrollLeft;
-    if (x >= h) x -= h; else if (x < 1) x += h; else return;
-    track.scrollLeft = x;
-  }
-  function pause(ms) { hold = Math.max(hold, performance.now() + ms); }
-  function tick(t) {
-    var dt = Math.min(64, t - (last || t)); last = t;
-    if (!still && !hover && t > hold && !(lb && lb.classList.contains('open'))) {
-      if (Math.abs(track.scrollLeft - pos) > 2) pos = track.scrollLeft;
-      pos += SPEED * dt / 1000;
-      var h = half(); if (pos >= h) pos -= h;
-      track.scrollLeft = pos;
-    } else pos = track.scrollLeft;
-    requestAnimationFrame(tick);
-  }
-  track.addEventListener('mouseenter', function () { hover = true; });
-  track.addEventListener('mouseleave', function () { hover = false; });
-  track.addEventListener('touchstart', function () { pause(4000); }, { passive: true });
-  track.addEventListener('touchend', function () { pause(2500); }, { passive: true });
-  track.addEventListener('focusin', function () { pause(6000); });
-  var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(function () { if (performance.now() < hold || hover) wrap(); pos = track.scrollLeft; }, 120); });
-  document.querySelectorAll('.carousel-nav__btn').forEach(function (b) {
-    b.addEventListener('click', function () {
-      pause(3500);
-      if (+b.dataset.dir < 0 && track.scrollLeft < step()) track.scrollLeft += half();
-      track.scrollBy({ left: step() * +b.dataset.dir, behavior: 'smooth' });
-    });
+  var m = document.querySelector('.menu');
+  if (m) document.addEventListener('click', function (e) { if (!m.contains(e.target) || e.target.closest('.menu a')) m.open = false; });
+})();
+// Главное видео: грузится только по нажатию
+(function () {
+  var f = document.querySelector('.vid__frame');
+  if (!f) return;
+  var v = f.querySelector('video'), b = f.querySelector('.vid__play');
+  b.addEventListener('click', function () {
+    b.hidden = true; b.style.display = 'none'; v.controls = true; v.play(); v.focus();
+    if (window.ym) window.ym(113109354, 'reachGoal', 'video', { page: location.pathname });
   });
-  track.scrollLeft = 1; pos = 1;
-  requestAnimationFrame(tick);
+})();
+// Форма заявки: уходит Азату в Telegram через бота на Cloudflare (bot/worker.js, /lead)
+(function () {
+  var form = document.getElementById('lead');
+  if (!form) return;
+  var msg = form.querySelector('.req__msg'), btn = form.querySelector('button'), e = form.elements;
+  // ошибка стоит под своим полем и пропадает, как только поле исправлено
+  function bad(el, on) {
+    if (on) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    document.getElementById(el.getAttribute('aria-describedby')).textContent = on ? el.dataset.bad : '';
+    return on;
+  }
+  function noName() { return !e.name.value.trim(); }
+  function noPhone() { var d = e.phone.value.replace(/\D/g, '').length; return d < 8 || d > 15; }
+  [[e.name, noName], [e.phone, noPhone]].forEach(function (f) {
+    f[0].addEventListener('input', function () { if (f[0].hasAttribute('aria-invalid')) bad(f[0], f[1]()); });
+    f[0].addEventListener('blur', function () { if (f[0].value.trim()) bad(f[0], f[1]()); });
+  });
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var n = bad(e.name, noName()), p = bad(e.phone, noPhone());
+    if (n || p) { msg.textContent = ''; (n ? e.name : e.phone).focus(); return; }
+    msg.textContent = ''; btn.disabled = true;
+    var stop = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (stop) stop.abort(); }, 15000);
+    fetch('https://evnweb-bot.vip-azatazat.workers.dev/lead', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: stop ? stop.signal : undefined,
+      body: JSON.stringify({ name: e.name.value.trim(), phone: e.phone.value.trim(), type: e.type.value, website: e.website.value,
+        lang: document.documentElement.lang, page: location.pathname, from: document.referrer })
+    }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function () {
+      form.querySelector('.req__in').hidden = true;
+      var ok = form.querySelector('.req__ok'); ok.hidden = false; ok.focus();
+      if (window.ym) window.ym(113109354, 'reachGoal', 'lead', { type: e.type.value || 'none', page: location.pathname });
+    }).catch(function () { msg.textContent = form.dataset.err; }).then(function () { clearTimeout(timer); btn.disabled = false; });
+  });
+})();
+// Блоки ниже первого экрана мягко появляются при прокрутке
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.section .head, .tile, .work, .feats > *, .steps > *, .shots figure, .case, .req').forEach(function (el) {
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    el.style.setProperty('--d', Math.min(Array.prototype.indexOf.call(el.parentNode.children, el), 3) * 50 + 'ms');
+    el.classList.add('rise'); io.observe(el);
+    el.addEventListener('transitionend', function done(ev) { if (ev.target === el) { el.classList.remove('rise', 'in'); el.removeEventListener('transitionend', done); } });
+  });
 })();
 // Первый экран: три сцены сменяют друг друга; на узком экране сцена уменьшается под ширину
 (function () {
@@ -110,46 +127,4 @@
   stage.addEventListener('mouseleave', play);
   window.addEventListener('resize', fit);
   fit(); play();
-})();
-// Блок «Мобильные приложения»: телефоны уменьшаются под ширину экрана
-(function () {
-  var st = document.querySelector('.apps__stage');
-  if (!st) return;
-  function fit() { st.style.setProperty('--k', Math.min(1, st.clientWidth / 600)); }
-  fit(); window.addEventListener('resize', fit);
-})();
-// Главное видео: грузится только по нажатию
-(function () {
-  var f = document.querySelector('.vid__frame');
-  if (!f) return;
-  var v = f.querySelector('video'), b = f.querySelector('.vid__play');
-  b.addEventListener('click', function () {
-    b.hidden = true; b.style.display = 'none'; v.controls = true; v.play(); v.focus();
-    if (window.ym) window.ym(113109354, 'reachGoal', 'video', { page: location.pathname });
-  });
-})();
-// Форма заявки: уходит Азату в Telegram через бота на Cloudflare (bot/worker.js, /lead)
-(function () {
-  var form = document.getElementById('lead');
-  if (!form) return;
-  var msg = form.querySelector('.req__msg'), btn = form.querySelector('button'), e = form.elements;
-  function bad(el, on) { if (on) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); return on; }
-  form.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var digits = e.phone.value.replace(/\D/g, '').length;
-    var n = bad(e.name, !e.name.value.trim()), p = bad(e.phone, digits < 8 || digits > 15);
-    if (n || p) { msg.textContent = form.dataset.bad; (n ? e.name : e.phone).focus(); return; }
-    msg.textContent = ''; btn.disabled = true;
-    var stop = window.AbortController ? new AbortController() : null;
-    var timer = setTimeout(function () { if (stop) stop.abort(); }, 15000);
-    fetch('https://evnweb-bot.vip-azatazat.workers.dev/lead', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: stop ? stop.signal : undefined,
-      body: JSON.stringify({ name: e.name.value.trim(), phone: e.phone.value.trim(), type: e.type.value, website: e.website.value,
-        lang: document.documentElement.lang, page: location.pathname, from: document.referrer })
-    }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function () {
-      form.querySelector('.req__in').hidden = true;
-      var ok = form.querySelector('.req__ok'); ok.hidden = false; ok.focus();
-      if (window.ym) window.ym(113109354, 'reachGoal', 'lead', { type: e.type.value || 'none', page: location.pathname });
-    }).catch(function () { msg.textContent = form.dataset.err; }).then(function () { clearTimeout(timer); btn.disabled = false; });
-  });
 })();
